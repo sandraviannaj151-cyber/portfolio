@@ -1,423 +1,478 @@
-```html
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sandra Viana de Jesus — AI Data Annotator & Linguistic Evaluator</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            50: '#f2f7f4',
-                            100: '#dfede6',
-                            600: '#2d6a4f',
-                            800: '#1b4332',
-                            900: '#0f291e',
-                        },
-                        paper: '#fafaf9',
-                    },
-                    fontFamily: {
-                        serif: ['Merriweather', 'Georgia', 'serif'],
-                        sans: ['Inter', 'system-ui', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
-    
-    <style>
-        body {
-            background-color: #fafaf9;
-            color: #1c1917;
-        }
-
-        /* Custom Print Rules for perfect A4 export */
-        @media print {
-            @page {
-                size: A4;
-                margin: 15mm 15mm 15mm 15mm;
-            }
-            body {
-                background-color: #ffffff !important;
-                color: #000000 !important;
-                font-size: 11pt;
-            }
-            .no-print {
-                display: none !important;
-            }
-            .print-border-none {
-                border: none !important;
-                box-shadow: none !important;
-            }
-            .print-break-inside-avoid {
-                break-inside: avoid !important;
-                page-break-inside: avoid !important;
-            }
-            .print-bg-transparent {
-                background: transparent !important;
-            }
-            a {
-                text-decoration: underline !important;
-                color: #000000 !important;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123e35">
+<title>Sandra Viana de Jesus | AI Training &amp; Data Quality</title>
+<meta name="description" content="Sandra Viana de Jesus, Brazilian Portuguese AI evaluator in São Paulo. Review examples of LLM ranking, transcription, localization and visual QA. Download résumé and qualifications.">
+<link rel="canonical" href="https://sandraviannaj151-cyber.github.io/portfolio/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23123e35'/%3E%3Cpath stroke='%23fcf9ef' stroke-width='4' stroke-linecap='round' d='M10 21v6m7-14v22m7-28v34m7-26v18m7-13v8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts.css">
+<script>
+if (new URLSearchParams(location.search).get('lang') === 'pt') document.documentElement.lang = 'pt-BR';
+</script>
+<style>
+:root{--paper:#faf9f3;--ink:#113c33;--deep:#123e35;--green:#12604e;--muted:#425d55;--line:#cbd8cd;--wash:#eaf0e8;--warm:#a74124;--light:#e2f7bc;--serif:Lora,Georgia,serif;--sans:DMSans,Arial,sans-serif;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1.5rem}
+body{margin:0;color:var(--ink);background:var(--paper);font:1rem/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+html[lang="en"] .pt,html[lang="pt-BR"] .en,[hidden]{display:none!important}
+::selection{color:var(--ink);background:#d8eeac}
+h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0}
+h1,h2{font:400 clamp(2.2rem,3.6vw,3.35rem)/1.09 var(--serif);letter-spacing:-.046em;text-wrap:balance}
+h3{font:700 1.12rem/1.3 var(--sans);letter-spacing:-.022em}
+p{color:var(--muted);text-wrap:pretty}
+a,button{color:inherit;touch-action:manipulation}
+a{text-decoration-thickness:1px;text-underline-offset:4px}
+button{font:inherit;border:0;background:none;cursor:pointer;padding:0}
+a:hover,button:hover{color:var(--warm)}
+:focus-visible{outline:3px solid #db663e;outline-offset:5px;border-radius:4px}
+svg{display:block;flex-shrink:0}
+.icon{width:1.18em;height:1.18em;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
+.wrap{max-width:1248px;margin:auto;width:89%}
+.row,.btn,.label,.brand,.links,.line-link,.meta{display:flex;align-items:center}
+.row{justify-content:space-between;gap:1rem}
+.label,.meta{gap:.65rem;font:500 .76rem/1.45 var(--mono);letter-spacing:.075em;text-transform:uppercase}
+.label{color:var(--green)}
+.meta{font-size:.73rem;letter-spacing:.045em}
+.jump{position:absolute;left:1rem;top:-9rem;background:var(--paper);padding:.75rem;z-index:5}
+.jump:focus{top:1rem}
+header{border-bottom:1px solid var(--line)}
+header .wrap{min-height:84px}
+.brand{gap:12px;font:400 1.42rem/1.25 var(--serif);letter-spacing:-.035em;text-decoration:none}
+.brand svg{width:37px;color:var(--ink)}
+nav,.switch{display:flex;align-items:center}
+nav{gap:clamp(1.35rem,3.3vw,3rem)}
+nav a,.switch a,.btn,.line-link,.copy,.print{font-size:.94rem;font-weight:700;text-decoration:none}
+nav a:hover,.line-link:hover,.copy:hover,.print:hover{text-decoration:underline}
+.switch{gap:0;border-radius:9px;background:#e5ebe2;padding:3px}
+.switch a{border-radius:6px;display:grid;place-items:center;width:41px;height:33px;font-size:.8rem}
+html[lang="en"] #to-en,html[lang="pt-BR"] #to-pt{color:#fff;background:var(--ink)}
+.hero{display:grid;grid-template-columns:1.04fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:center;padding-block:clamp(3.3rem,6.1vw,6.2rem)}
+.byline{display:flex;align-items:center;gap:.65rem;color:var(--green)}
+.byline .pin{color:var(--warm);width:1.35em;height:1.35em}
+h1{font-size:clamp(4rem,6.35vw,6.15rem);letter-spacing:-.054em;line-height:1.025;margin:.24em 0 .33em}
+h1 span{display:block;font-style:italic;letter-spacing:-.049em;color:var(--green)}
+.role{font-weight:700;font-size:clamp(1.18rem,1.6vw,1.47rem);line-height:1.3;color:var(--ink);letter-spacing:-.025em}
+.summary{margin-top:.75rem;max-width:32em;font-size:clamp(1rem,1.27vw,1.17rem);line-height:1.58}
+.links{gap:1.45rem;flex-wrap:wrap}
+.hero .links{margin-top:1.8rem}
+.btn,.line-link{gap:.58rem;width:fit-content;justify-content:center}
+.line-link{display:inline-flex;color:var(--green);padding-block:.5rem}
+.btn{color:white;background:var(--ink);padding:.93rem 1.24rem;border-radius:9px;line-height:1.45;transition:background .16s}
+.btn:hover{color:white;background:var(--green)}
+.btn .quiet{font-size:.75rem;font-weight:400;letter-spacing:.04em;color:#d5eadc}
+.linkedin{fill:currentColor;stroke:none;width:1.3em;height:1.3em}
+#samples{min-width:0;position:relative;background:var(--deep);color:white;border-radius:22px;padding:clamp(1.35rem,2.45vw,2.25rem);overflow:hidden}
+#samples .meta{color:#c8dccf}
+#samples .meta b{color:var(--light);font-weight:500}
+#samples .bar{border-bottom:1px solid #446a5e;padding-bottom:1.25rem}
+#samples h2{font:700 1.09rem/1.35 var(--sans);letter-spacing:-.02em}
+#samples .bar .meta{font-size:.69rem}
+#samples article{padding:1.6rem 0 1.3rem}
+#samples article+article{border-top:1px solid #628176}
+#samples h3{color:var(--light);font:500 .77rem/1.45 var(--mono);letter-spacing:.075em;text-transform:uppercase}
+#samples p{color:#dbe9df;line-height:1.5;font-size:1rem}
+#samples .example{margin:1.1rem 0}
+#samples .display{font:400 clamp(1.45rem,2.25vw,2.03rem)/1.33 var(--serif);color:#fff;letter-spacing:-.03em}
+#samples ins{color:var(--light);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
+#samples del{color:#ffb99c;text-decoration-thickness:2px}
+#samples .controls{border-top:1px solid #446a5e;padding-top:1.25rem}
+#samples .icon-btn{color:white;border:1px solid #78988a;border-radius:50%;width:42px;height:42px;display:grid;place-items:center}
+#samples .icon-btn:hover{color:var(--ink);background:var(--light)}
+#samples .steps{display:flex;align-items:center;gap:.6rem}
+#samples :focus-visible,footer :focus-visible{outline-color:var(--light)}
+#samples .controls .meta{font-size:.8rem}
+#samples .count{font-variant-numeric:tabular-nums;display:flex;gap:.85rem;align-items:center}
+#samples .track{height:2px;width:67px;background:#597970}
+#samples .progress{display:block;width:25%;height:100%;background:var(--light)}
+#samples .wave{width:100%;height:auto}
+#samples .quote{font:400 1.1rem/1.4 var(--serif);color:#fff}
+#samples .choice{display:flex;align-items:baseline;gap:1rem;margin:.5rem 0}
+#samples .choice b{font:700 .84rem/1 var(--mono);color:#ffc7ad}
+#samples .choice:last-child b{color:var(--light)}
+#samples .sign{display:block;max-width:100%;margin:0 auto;height:89px}
+#samples .stack{display:grid}
+#samples .stack article{grid-area:1/1;align-self:center;border:0}
+#samples .stack article[aria-hidden="true"]{visibility:hidden;pointer-events:none}
+.result{margin:1rem 0 0}
+.numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;border-block:1px solid var(--line);padding:2rem 0}
+.numbers div+div{border-left:1px solid var(--line);padding-left:clamp(1rem,3vw,2.75rem)}
+.numbers dt{font:400 clamp(1.85rem,2.9vw,2.6rem)/1.12 var(--serif);letter-spacing:-.04em}
+.numbers dd{font-size:.95rem;color:var(--muted);margin-top:.46rem}
+.numbers dd strong{color:var(--ink)}
+.block{display:grid;grid-template-columns:minmax(0, .85fr) minmax(0,1.65fr);gap:6%;padding-block:clamp(3.5rem,6vw,6rem)}
+.block .intro p{margin:1.25rem 0 0;max-width:23rem;line-height:1.6}
+.block .label{margin-bottom:1.15rem;font-weight:500;color:var(--warm)}
+.intro .btn{margin-top:1.6rem}
+.list{list-style:none;padding:0}
+.list li{border-top:1px solid var(--line);padding:1.3rem 0}
+.list li:first-child{border-top:0;padding-top:0}
+.list li:last-child{padding-bottom:0}
+.list li p{margin-top:.45rem;line-height:1.54}
+.list h3{display:flex;gap:.8rem;align-items:baseline;justify-content:space-between}
+.list .date{font:400 .85rem/1.4 var(--mono);color:var(--muted);letter-spacing:0;white-space:nowrap}
+.list a{font-weight:bold}
+#qualifications{background:var(--wash);--line:#c2d0c3}
+#qualifications li{display:grid;grid-template-columns:8.8rem auto;gap:.8rem}
+#qualifications li h3{font-size:1.05rem}
+#qualifications li p{margin:0}
+#qualifications .note{font-size:.88rem}
+#projects .list .line-link{padding:0;color:inherit;text-align:left;justify-content:flex-start;font-size:1.18rem}
+#projects .list .icon{color:var(--warm)}
+#projects .list li{padding-block:1.55rem}
+#projects .list li:first-child{padding-top:0}
+#projects .list li:last-child{padding-bottom:0}
+.more{border-top:1px solid var(--line);padding:2.4rem 0 3rem;display:grid;grid-template-columns:1fr 1fr;gap:5%}
+.more h3{margin-bottom:.4rem}
+.more p{font-size:.95rem}
+footer{background:var(--deep);color:#fff;padding:3.8rem 0 2.4rem}
+footer .label,footer .line-link,footer a:hover,footer button:hover{color:var(--light)}
+footer .email{display:inline-block;font:400 clamp(1.32rem,3vw,2.7rem)/1.3 var(--serif);letter-spacing:-.04em;text-decoration:none;margin:1rem 0;overflow-wrap:anywhere}
+footer .email:hover{text-decoration:underline}
+footer .bottom{margin-top:2.6rem;padding-top:1.35rem;border-top:1px solid #446a5e;color:#c6dcd2;font-size:.9rem}
+footer .row{flex-wrap:wrap}
+footer .copy{display:inline-flex;align-items:center;gap:.48rem}
+footer .bottom .links{gap:1.4rem}
+footer .bottom a,footer .print{font-size:.9rem}
+.status{font-size:.9rem;color:var(--light)}
+.sr{position:absolute;padding:0;overflow:hidden;height:1px;width:1px;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:1000px){
+.wrap{width:91%}.hero{gap:4%;grid-template-columns:1fr 1fr}h1{font-size:6.6vw}
+#samples .bar .meta{font-size:.62rem}#samples .bar{gap:.5rem}
+.block{grid-template-columns:.8fr 1.4fr;gap:4%}
+#qualifications li{grid-template-columns:1fr;gap:.4rem}
+.numbers{gap:.85rem}.numbers div+div{padding-left:1.15rem}
+}
+@media(max-width:800px){
+.wrap{width:min(89%,630px)}header .wrap{min-height:70px;flex-wrap:wrap;padding:1rem 0;gap:.9rem}
+nav{order:3;width:100%;gap:.75rem;justify-content:space-between}
+nav a{font-size:.86rem}.hero{grid-template-columns:1fr;gap:2.5rem;padding-block:2.9rem}
+h1{font-size:clamp(3.45rem,11.7vw,5.3rem)}.role{font-size:1.25rem}.summary{font-size:1.075rem}
+#samples{padding:1.6rem}#samples .display{font-size:1.85rem}
+#samples .bar .meta{font-size:.68rem}.block{grid-template-columns:1fr;gap:2.1rem}
+.block .intro p{max-width:38rem;margin-top:1rem}
+.block .label{margin-bottom:.9rem}.block h2{font-size:2.55rem}
+.numbers{grid-template-columns:1fr 1fr;gap:2rem 1rem}.numbers div:nth-child(3){border:0;padding-left:0}
+.numbers dt{font-size:2.2rem}.numbers dd{font-size:.91rem}
+.more{grid-template-columns:1fr;gap:1.8rem;padding-block:2rem}
+footer{padding-block:3rem 2rem}footer .email{font-size:clamp(1.3rem,5.5vw,2.15rem)}
+}
+@media(max-width:490px){
+.wrap{width:89%}.brand{font-size:1.26rem;gap:.55rem}.brand svg{width:29px}
+nav a{font-size:.82rem}nav a:last-child{display:none}.hero{padding-block:2.4rem;gap:2.2rem}
+.byline{font-size:.69rem}.hero .links{gap:1.35rem;margin-top:1.55rem}.btn{padding:.84rem 1rem}
+.block h2{font-size:2.28rem}h1{font-size:clamp(2.95rem,13.45vw,4.25rem);margin:.32em 0 .36em}
+.summary{font-size:1rem}.role{font-size:1.18rem}
+#samples{padding:1.3rem;border-radius:16px}
+#samples .display{font-size:1.46rem}
+#samples .bar .meta{letter-spacing:.015em;font-size:.62rem}
+#samples .bar{padding-bottom:1rem}#samples h2{font-size:1rem}
+#samples article{padding:1.25rem 0}#samples p{font-size:.96rem}
+#samples .quote{font-size:1.04rem}#samples .controls{padding-top:1rem}
+.list h3{display:block}.list .date{display:block;margin-top:.25rem}
+.numbers{gap:1.55rem .6rem}.numbers dt{font-size:1.8rem}
+.sep{display:none}.numbers dd strong{display:block}.numbers div+div{padding-left:.85rem}
+.links,footer .bottom .links{gap:.9rem 1rem}
+}
+@media(max-width:360px){
+nav a{font-size:.72rem}nav{gap:.4rem}
+.hero .links{gap:1rem}#samples{padding:1.1rem}
+.btn,.line-link{font-size:.87rem}#samples .bar .meta{font-size:.58rem}
+.byline{font-size:.62rem}.btn{padding:.75rem .9rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+@page{size:A4;margin:14mm}
+body{font-size:10pt;background:#fff}header,.hero .links,.controls,footer .bottom,.copy,.btn,.jump,.icon,.wave,.status{display:none!important}
+.wrap{width:100%;max-width:none}.hero,.block,.more{display:block;padding:10pt 0}
+h1,h1 span{display:inline;font-size:26pt}h2,.block h2{font-size:19pt}h3{font-size:11pt}
+.role{margin-top:6pt;font-size:13pt}.summary{max-width:none;margin:4pt 0 10pt;font-size:10pt}
+#samples,#qualifications,footer{background:white;color:var(--ink);padding:0;border-radius:0}
+#samples .stack{display:block}#samples .stack article{visibility:visible!important;display:block;padding:9pt 0}
+#samples .bar{padding:3pt 0}#samples .example,#samples .result{margin:5pt 0}
+#samples .bar .meta,#samples h3,#samples p,#samples b,#samples ins,#samples del,#samples .quote,#samples .display,footer .label,footer .line-link{color:var(--ink)!important}
+#samples .display,#samples .quote{font-size:11pt}#samples p,.list p,.more p,.block .intro p{font-size:10pt;line-height:1.4}
+#samples .sign{margin:0;height:60px}#samples .choice{margin:0}
+.numbers{padding:9pt 0}.numbers dt{font-size:14pt}.numbers dd{font-size:9pt}
+.block .intro{margin-bottom:10pt}.intro .label{margin:0}.block .intro p{max-width:none;margin:4pt 0}
+.list li,#projects .list li{padding:8pt 0}.list li p{margin-top:3pt}.list li,article,.numbers,.intro,.more,footer{break-inside:avoid}
+#experience,#qualifications{break-before:page}
+#samples .bar{margin-top:10pt}
+#samples .stack article+article{border-top:1px solid var(--line)}
+#experience .list li{padding:12pt 0}
+#experience .list li p{font-size:11pt;line-height:1.5}
+#qualifications .block{padding:4pt 0 14pt}
+#qualifications li{grid-template-columns:87pt 1fr;padding:6pt 0;gap:7pt}
+#qualifications .note{display:none}
+#qualifications li h3,#projects .list .line-link{font-size:10.5pt}
+#projects .list li{padding:6pt 0}
+#projects .intro p{display:none}
+#projects .intro{margin-bottom:6pt}
+#experience .line-link{display:none}
+.more{grid-template-columns:1fr 1fr;padding:12pt 0} #experience .intro p{margin-top:8pt} #experience .list li{padding:14pt 0}
+.more p, .more h3{font-size:9pt}
+footer{border-top:1px solid var(--line);padding-top:8pt}
+footer .email{font-size:12pt}.more{display:grid}.more h3{margin-top:8pt}
+footer .email{font-size:14pt;margin:.5rem 0}
+}
+</style>
 </head>
-<body class="font-sans antialiased text-stone-800 selection:bg-brand-800 selection:text-white min-h-screen flex flex-col justify-between">
-
-    <!-- Top Sticky Action Bar (Hidden during Print) -->
-    <header class="no-print sticky top-0 z-50 bg-[#fafaf9]/90 backdrop-blur-md border-b border-stone-200 py-3 px-4 sm:px-8">
-        <div class="max-w-4xl mx-auto flex items-center justify-between">
-            <span class="text-xs font-semibold tracking-wider text-brand-800 uppercase flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                AI Evaluation Portfolio
-            </span>
-            <div class="flex items-center gap-3">
-                <button onclick="copyEmail()" class="text-xs font-medium text-stone-600 hover:text-brand-800 border border-stone-300 rounded-md px-3 py-1.5 transition-colors flex items-center gap-1.5 bg-white">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
-                    Copy Email
-                </button>
-                <button onclick="window.print()" class="text-xs font-semibold text-white bg-brand-800 hover:bg-brand-900 rounded-md px-4 py-1.5 transition-all shadow-sm flex items-center gap-1.5">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
-                    Print / Save as PDF
-                </button>
-            </div>
-        </div>
-    </header>
-
-    <!-- Main Content Container -->
-    <main class="max-w-4xl mx-auto px-4 sm:px-8 py-8 sm:py-12 flex-grow w-full">
-        
-        <!-- HEADER SECTION -->
-        <section class="border-b border-stone-300 pb-8 mb-8 print-break-inside-avoid">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
-                <div>
-                    <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-brand-900 tracking-tight">
-                        Sandra Viana de Jesus
-                    </h1>
-                    <p class="text-base sm:text-lg font-medium text-brand-600 mt-2">
-                        AI Data Annotator | Linguistic & Multimodal Evaluator
-                    </p>
-                    <p class="text-xs sm:text-sm text-stone-500 mt-1 font-mono">
-                        RLHF • Supervised Fine-Tuning (SFT) • Audio & Text Quality Audit
-                    </p>
-                </div>
-                
-                <!-- Contact info block -->
-                <div class="flex flex-col gap-2 text-xs sm:text-sm text-stone-700 font-sans border-t md:border-t-0 md:border-l border-stone-200 pt-4 md:pt-0 md:pl-6">
-                    <div class="flex items-center gap-2">
-                        <svg class="w-4 h-4 text-brand-800 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-                        <span>São Paulo, Brazil <span class="text-stone-400">—</span> <span class="font-medium text-brand-800">Remote (Global)</span></span>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <svg class="w-4 h-4 text-brand-800 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-                        <a href="mailto:sandraviannaj151@gmail.com" class="hover:underline font-mono text-stone-800">sandraviannaj151@gmail.com</a>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <svg class="w-4 h-4 text-brand-800 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-                        <a href="https://www.linkedin.com/in/sandra-viana-ia" target="_blank" rel="noopener noreferrer" class="text-brand-800 hover:underline font-mono text-xs">linkedin.com/in/sandra-viana-ia</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- PROFESSIONAL SUMMARY -->
-        <section class="mb-10 print-break-inside-avoid">
-            <h2 class="font-serif text-xl font-bold text-brand-900 border-b border-stone-200 pb-2 mb-4 flex items-center gap-2">
-                <span class="w-2.5 h-2.5 bg-brand-800 rounded-sm"></span>
-                Professional Summary
-            </h2>
-            <p class="text-stone-700 leading-relaxed text-sm sm:text-base">
-                Detail-oriented AI Training Specialist and Linguistic Evaluator with over 10 years of analytical and text-editing experience. Specialized in Reinforcement Learning from Human Feedback (RLHF), Supervised Fine-Tuning (SFT), verbatim audio transcription, speech-to-text/TTS quality assessment, and multimodal evaluation across global AI platforms. Proven track record of strictly adhering to complex project rubrics, identifying subtle model hallucinations, and delivering high-precision annotations in Portuguese, English, and Spanish.
-            </p>
-        </section>
-
-        <!-- CORE COMPETENCIES & AI WORKFLOWS -->
-        <section class="mb-10 print-break-inside-avoid">
-            <h2 class="font-serif text-xl font-bold text-brand-900 border-b border-stone-200 pb-2 mb-4 flex items-center gap-2">
-                <span class="w-2.5 h-2.5 bg-brand-800 rounded-sm"></span>
-                Core Competencies & AI Workflows
-            </h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div class="bg-white p-4 rounded-lg border border-stone-200 shadow-sm print-border-none print-bg-transparent">
-                    <h3 class="font-bold text-brand-800 text-sm mb-1.5 flex items-center gap-2">
-                        <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                        Model Evaluation & RLHF
-                    </h3>
-                    <p class="text-xs text-stone-600 leading-relaxed">
-                        Side-by-side response ranking, rubric scoring, instruction-following verification, safety/policy compliance, and hallucination detection.
-                    </p>
-                </div>
-
-                <div class="bg-white p-4 rounded-lg border border-stone-200 shadow-sm print-border-none print-bg-transparent">
-                    <h3 class="font-bold text-brand-800 text-sm mb-1.5 flex items-center gap-2">
-                        <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
-                        Linguistic & Text Quality
-                    </h3>
-                    <p class="text-xs text-stone-600 leading-relaxed">
-                        Native-level grammar and style editing, localization accuracy, tone calibration, and prompt engineering refinement.
-                    </p>
-                </div>
-
-                <div class="bg-white p-4 rounded-lg border border-stone-200 shadow-sm print-border-none print-bg-transparent">
-                    <h3 class="font-bold text-brand-800 text-sm mb-1.5 flex items-center gap-2">
-                        <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 100-6 3 3 0 000 6z"></path></svg>
-                        Audio & Speech Evaluation
-                    </h3>
-                    <p class="text-xs text-stone-600 leading-relaxed">
-                        Verbatim audio transcription, acoustic quality rating, naturalness/prosody assessment for TTS, and ASR error analysis.
-                    </p>
-                </div>
-
-                <div class="bg-white p-4 rounded-lg border border-stone-200 shadow-sm print-border-none print-bg-transparent">
-                    <h3 class="font-bold text-brand-800 text-sm mb-1.5 flex items-center gap-2">
-                        <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                        Multimodal & Web Assessment
-                    </h3>
-                    <p class="text-xs text-stone-600 leading-relaxed">
-                        Image-to-text alignment, visual grounding verification, live webpage UX/factuality auditing, and map/search relevance evaluation.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- LANGUAGES -->
-        <section class="mb-10 print-break-inside-avoid">
-            <h2 class="font-serif text-xl font-bold text-brand-900 border-b border-stone-200 pb-2 mb-4 flex items-center gap-2">
-                <span class="w-2.5 h-2.5 bg-brand-800 rounded-sm"></span>
-                Languages
-            </h2>
-            <div class="flex flex-wrap gap-3">
-                <div class="bg-white px-4 py-2.5 rounded-lg border border-stone-200 text-xs shadow-sm flex items-center gap-2 print-border-none">
-                    <span class="font-bold text-stone-900">Portuguese (PT-BR / PT-PT):</span>
-                    <span class="text-brand-800 font-medium">Native / Bilingual Proficiency</span>
-                </div>
-                <div class="bg-white px-4 py-2.5 rounded-lg border border-stone-200 text-xs shadow-sm flex items-center gap-2 print-border-none">
-                    <span class="font-bold text-stone-900">English:</span>
-                    <span class="text-brand-800 font-medium">Fluent (Professional Working & Evaluation)</span>
-                </div>
-                <div class="bg-white px-4 py-2.5 rounded-lg border border-stone-200 text-xs shadow-sm flex items-center gap-2 print-border-none">
-                    <span class="font-bold text-stone-900">Spanish:</span>
-                    <span class="text-brand-800 font-medium">Fluent</span>
-                </div>
-            </div>
-        </section>
-
-        <!-- EXPERIENCE & PLATFORM QUALIFICATIONS -->
-        <section class="mb-10 print-break-inside-avoid">
-            <h2 class="font-serif text-xl font-bold text-brand-900 border-b border-stone-200 pb-2 mb-4 flex items-center gap-2">
-                <span class="w-2.5 h-2.5 bg-brand-800 rounded-sm"></span>
-                Experience & Platform Qualifications
-            </h2>
-            
-            <div class="bg-white p-5 rounded-lg border border-stone-200 shadow-sm print-border-none print-bg-transparent">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-stone-100 pb-3 mb-3">
-                    <div>
-                        <h3 class="font-bold text-brand-900 text-base">Freelance AI Training Specialist & Linguistic Evaluator</h3>
-                        <p class="text-xs text-stone-500 font-mono mt-0.5">Global AI Platforms & Annotation Ecosystems</p>
-                    </div>
-                    <span class="text-xs font-semibold text-brand-800 bg-brand-50 px-2.5 py-1 rounded-md self-start sm:self-auto mt-2 sm:mt-0 print-bg-transparent">
-                        Remote Contractor
-                    </span>
-                </div>
-
-                <p class="text-xs sm:text-sm text-stone-700 leading-relaxed mb-4">
-                    Active contributor across leading global AI data platforms, including <strong class="text-stone-900">Outlier</strong>, <strong class="text-stone-900">CrowdGen (Appen)</strong>, <strong class="text-stone-900">DataAnnotation</strong>, <strong class="text-stone-900">Telus International</strong>, <strong class="text-stone-900">OneForma</strong>, <strong class="text-stone-900">Alignerr</strong>, and <strong class="text-stone-900">micro1</strong>.
-                </p>
-
-                <div class="space-y-2">
-                    <h4 class="text-xs font-bold uppercase tracking-wider text-stone-500">Completed Certifications & Project Modules:</h4>
-                    <div class="flex flex-wrap gap-1.5">
-                        <span class="bg-stone-100 text-stone-800 text-xs px-2.5 py-1 rounded font-mono border border-stone-200">ISAAC</span>
-                        <span class="bg-stone-100 text-stone-800 text-xs px-2.5 py-1 rounded font-mono border border-stone-200">Verdi</span>
-                        <span class="bg-stone-100 text-stone-800 text-xs px-2.5 py-1 rounded font-mono border border-stone-200">Project Echo</span>
-                        <span class="bg-stone-100 text-stone-800 text-xs px-2.5 py-1 rounded font-mono border border-stone-200">Project Aether</span>
-                        <span class="bg-stone-100 text-stone-800 text-xs px-2.5 py-1 rounded font-mono border border-stone-200">Project Melora</span>
-                        <span class="bg-stone-100 text-stone-800 text-xs px-2.5 py-1 rounded font-mono border border-stone-200">Business Logic & Rubric Foundations</span>
-                    </div>
-                </div>
-
-                <div class="mt-4 pt-3 border-t border-stone-100 text-xs text-stone-600">
-                    <strong class="text-stone-800">Quality Record:</strong> Consistently selected for quality-auditing pipelines and complex edge-case tasks requiring strict adherence to multi-page annotation guidelines.
-                </div>
-            </div>
-        </section>
-
-        <!-- EVALUATION DEMONSTRATIONS (WORK SAMPLES) -->
-        <section class="mb-10 print-break-inside-avoid">
-            <div class="flex items-center justify-between border-b border-stone-200 pb-2 mb-4">
-                <h2 class="font-serif text-xl font-bold text-brand-900 flex items-center gap-2">
-                    <span class="w-2.5 h-2.5 bg-brand-800 rounded-sm"></span>
-                    Evaluation Demonstrations (Work Samples)
-                </h2>
-                <span class="text-xs text-stone-400 font-mono no-print">Click tabs to view scenarios</span>
-            </div>
-
-            <div class="space-y-4">
-                <!-- SAMPLE 1 -->
-                <article class="bg-white p-5 rounded-lg border border-stone-200 shadow-sm print-break-inside-avoid print-border-none print-bg-transparent">
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="text-xs font-bold tracking-wide uppercase bg-amber-50 text-amber-800 px-2.5 py-1 rounded border border-amber-200">
-                            1. Text Generation & Hallucination Detection (RLHF)
-                        </span>
-                        <span class="text-xs text-stone-400 font-mono">Sample 01</span>
-                    </div>
-
-                    <div class="space-y-3 text-xs sm:text-sm">
-                        <div class="bg-stone-50 p-3 rounded border border-stone-100">
-                            <strong class="text-stone-900 font-semibold block mb-1">Scenario / Prompt:</strong>
-                            <p class="text-stone-700">A user asks for a summary of recent tax regulations in Brazil. Model A fabricates a non-existent law number while maintaining a confident tone, whereas Model B accurately cites the real legislation with minor formatting flaws.</p>
-                        </div>
-
-                        <div>
-                            <strong class="text-brand-800 font-semibold block mb-0.5">Evaluation Decision:</strong>
-                            <p class="text-stone-800 font-medium">Ranked <span class="text-emerald-700 underline font-bold">Model B significantly higher</span> over Model A.</p>
-                        </div>
-
-                        <div>
-                            <strong class="text-stone-900 font-semibold block mb-0.5">Rubric Rationale:</strong>
-                            <p class="text-stone-600 leading-relaxed">Under standard factuality and truthfulness guidelines, fabricated citations (hallucinations) constitute a critical failure regardless of fluency. Model B is truthful, safe, and directly helpful, requiring only minor stylistic cleanup.</p>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- SAMPLE 2 -->
-                <article class="bg-white p-5 rounded-lg border border-stone-200 shadow-sm print-break-inside-avoid print-border-none print-bg-transparent">
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="text-xs font-bold tracking-wide uppercase bg-blue-50 text-blue-800 px-2.5 py-1 rounded border border-blue-200">
-                            2. Audio & Speech Evaluation (TTS / Verbatim Transcription)
-                        </span>
-                        <span class="text-xs text-stone-400 font-mono">Sample 02</span>
-                    </div>
-
-                    <div class="space-y-3 text-xs sm:text-sm">
-                        <div class="bg-stone-50 p-3 rounded border border-stone-100">
-                            <strong class="text-stone-900 font-semibold block mb-1">Scenario / Input:</strong>
-                            <p class="text-stone-700">Evaluating a synthesized Portuguese voice output reading a customer service script containing technical acronyms and natural human pauses.</p>
-                        </div>
-
-                        <div>
-                            <strong class="text-brand-800 font-semibold block mb-0.5">Evaluation Decision:</strong>
-                            <p class="text-stone-800 font-medium"><span class="text-amber-700 underline font-bold">Flagged prosody unnaturalness</span> on acronym pronunciation and logged exact timestamp discrepancies in verbatim transcription.</p>
-                        </div>
-
-                        <div>
-                            <strong class="text-stone-900 font-semibold block mb-0.5">Rubric Rationale:</strong>
-                            <p class="text-stone-600 leading-relaxed">Accurate phonetic rendering of domain-specific terms and strict adherence to hesitation/breath markers are essential for training reliable ASR and natural-sounding Text-to-Speech (TTS) models.</p>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- SAMPLE 3 -->
-                <article class="bg-white p-5 rounded-lg border border-stone-200 shadow-sm print-break-inside-avoid print-border-none print-bg-transparent">
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="text-xs font-bold tracking-wide uppercase bg-purple-50 text-purple-800 px-2.5 py-1 rounded border border-purple-200">
-                            3. Multimodal & Local Search Relevance
-                        </span>
-                        <span class="text-xs text-stone-400 font-mono">Sample 03</span>
-                    </div>
-
-                    <div class="space-y-3 text-xs sm:text-sm">
-                        <div class="bg-stone-50 p-3 rounded border border-stone-100">
-                            <strong class="text-stone-900 font-semibold block mb-1">Scenario / Image Input:</strong>
-                            <p class="text-stone-700">Assessing whether an AI assistant's map recommendation and visual description match an uploaded storefront photo and user location intent.</p>
-                        </div>
-
-                        <div>
-                            <strong class="text-brand-800 font-semibold block mb-0.5">Evaluation Decision:</strong>
-                            <p class="text-stone-800 font-medium">Marked as <span class="text-rose-700 underline font-bold">Partially Accurate — Visual Mismatch</span>.</p>
-                        </div>
-
-                        <div>
-                            <strong class="text-stone-900 font-semibold block mb-0.5">Rubric Rationale:</strong>
-                            <p class="text-stone-600 leading-relaxed">While the geographic coordinates matched the query, the model misidentified signage details visible in the image, failing the strict visual-grounding criteria required for multimodal reliability.</p>
-                        </div>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <!-- EDUCATION & ADDITIONAL TRAINING -->
-        <section class="mb-8 print-break-inside-avoid">
-            <h2 class="font-serif text-xl font-bold text-brand-900 border-b border-stone-200 pb-2 mb-4 flex items-center gap-2">
-                <span class="w-2.5 h-2.5 bg-brand-800 rounded-sm"></span>
-                Education & Qualifications
-            </h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div class="bg-white p-4 rounded-lg border border-stone-200 shadow-sm print-border-none print-bg-transparent">
-                    <h3 class="font-bold text-stone-900 text-sm">Technical Degree in Accounting</h3>
-                    <p class="text-xs text-brand-800 font-medium mt-0.5">Técnico em Contabilidade</p>
-                    <p class="text-xs text-stone-500 mt-1">Faculdade Sesi Serviço Social de Santos • 1998 – 2001</p>
-                </div>
-                <div class="bg-white p-4 rounded-lg border border-stone-200 shadow-sm print-border-none print-bg-transparent">
-                    <h3 class="font-bold text-stone-900 text-sm">First Aid Certification</h3>
-                    <p class="text-xs text-brand-800 font-medium mt-0.5">Certificação em Primeiros Socorros</p>
-                    <p class="text-xs text-stone-500 mt-1">Hospital de Ensino FOA ABC</p>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- FOOTER -->
-    <footer class="border-t border-stone-200 bg-stone-100 py-6 text-center text-xs text-stone-500 no-print mt-8">
-        <div class="max-w-4xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <p>© Sandra Viana de Jesus — AI Data Annotator & Linguistic Evaluator</p>
-            <div class="flex items-center gap-4">
-                <a href="mailto:sandraviannaj151@gmail.com" class="hover:text-brand-800 transition-colors">Contact Email</a>
-                <span>•</span>
-                <a href="https://www.linkedin.com/in/sandra-viana-ia" target="_blank" class="hover:text-brand-800 transition-colors">LinkedIn Profile</a>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Toast Notification for Email Copy -->
-    <div id="toast" class="fixed bottom-5 right-5 bg-stone-900 text-white text-xs px-4 py-2.5 rounded-lg shadow-lg opacity-0 transition-opacity duration-300 pointer-events-none z-50 flex items-center gap-2">
-        <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-        Email copied to clipboard!
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute">
+ <defs>
+  <symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="M19 12H5m6 6-6-6 6-6"/></symbol>
+  <symbol id="out" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+  <symbol id="doc" viewBox="0 0 24 24"><path d="M14 2H5a1 1 0 0 0-1 1v18a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V8zm0 0v6h6M8 12h8M8 16h6"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4c0-1-.6-2-2-2H4a2 2 0 0 0-2 2v9c0 1.2.8 2 2 2h1"/></symbol>
+  <symbol id="in" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3 1.5h18q1.5 0 1.5 1.5v18q0 1.5-1.5 1.5H3q-1.5 0-1.5-1.5V3Q1.5 1.5 3 1.5ZM5 9v10h3V9Zm1.5-1.5a1.7 1.7 0 1 0 0-3.4 1.7 1.7 0 1 0 0 3.4ZM10.3 9v10h3.1v-5.4c0-2.7 3.2-2.9 3.2-.3V19h3.1v-6.4c0-4.1-4.6-5-6.4-2.2V9Z"/></symbol>
+ </defs>
+</svg>
+<a href="#main" class="jump"><span class="en">Skip to content</span><span class="pt">Ir para o conteúdo</span></a>
+<header>
+ <div class="wrap row">
+  <a href="#top" class="brand">
+   <svg aria-hidden="true" viewBox="0 0 40 40" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" fill="none"><path d="M2 17v6m6-12v18m6-23v28m6-20v12m6-22v32m6-24v16m6-11v6"/></svg>
+   <span class="en">AI Portfolio</span><span class="pt">Portfólio de IA</span>
+  </a>
+  <nav>
+   <a href="#experience"><span class="en">Experience</span><span class="pt">Experiência</span></a>
+   <a href="#qualifications"><span class="en">Qualifications</span><span class="pt">Qualificações</span></a>
+   <a href="#projects"><span class="en">Projects</span><span class="pt">Projetos</span></a>
+   <a href="#contact"><span class="en">Contact</span><span class="pt">Contato</span></a>
+  </nav>
+  <div class="switch">
+   <a id="to-en" href="?lang=en" lang="en" hreflang="en" aria-label="English">EN</a>
+   <a id="to-pt" href="?lang=pt" lang="pt-BR" hreflang="pt-BR" aria-label="Português do Brasil">PT</a>
+  </div>
+ </div>
+</header>
+<main id="main">
+ <div class="wrap hero">
+  <div>
+   <div class="label byline"><svg aria-hidden="true" class="icon pin" viewBox="0 0 24 24"><use href="#pin"></use></svg><span class="en">São Paulo, Brazil &nbsp;·&nbsp; Remote</span><span class="pt">São Paulo, Brasil &nbsp;·&nbsp; Remoto</span></div>
+   <h1>Sandra Viana <span>de Jesus</span></h1>
+   <p class="role"><span class="en">AI Training &amp; Data Quality Specialist</span><span class="pt">Especialista em treinamento de IA e qualidade de dados</span></p>
+   <p class="summary"><span class="en">I compare AI responses, edit transcripts and review dubbed audio in Brazilian Portuguese. When I find an error, I explain how it changes the meaning and suggest a correction.</span><span class="pt">Comparo respostas de IA, reviso transcrições e avalio dublagens em português brasileiro. Identifico o que mudou, explico o impacto e proponho uma correção.</span></p>
+   <div class="links">
+    <a class="btn" href="Sandra_Viana_de_Jesus_Resume.pdf"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#doc"></use></svg><span class="en">View résumé</span><span class="pt">Ver currículo</span> <span class="quiet">PDF</span></a>
+    <a class="line-link" href="https://www.linkedin.com/in/sandra-viana-ai-specialist"><svg aria-hidden="true" class="icon linkedin" viewBox="0 0 24 24"><use href="#in"></use></svg>LinkedIn<svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#out"></use></svg></a>
+   </div>
+  </div>
+  <section id="samples" aria-labelledby="samples-title">
+   <div class="row bar">
+    <h2 id="samples-title"><span class="en">Review samples</span><span class="pt">Exemplos de revisão</span></h2>
+    <span class="meta"><span class="en">Fictional cases</span><span class="pt">Casos fictícios</span></span>
+   </div>
+   <div id="cases" aria-live="polite" aria-atomic="true">
+    <article>
+     <h3><span class="en">Transcript review</span><span class="pt">Revisão de transcrição</span> &nbsp; / &nbsp; PT-BR</h3>
+     <div class="example">
+      <svg class="wave" aria-hidden="true" viewBox="0 0 420 86">
+       <defs><linearGradient id="signal"><stop stop-color="#88b9a4"/><stop offset=".702" stop-color="#88b9a4"/><stop offset=".703" stop-color="#dbf6a6"/><stop offset="1" stop-color="#dbf6a6"/></linearGradient></defs>
+       <rect x="294" width="124" height="86" rx="7" fill="#d8f3ae" opacity=".085"/>
+       <path d="M2 41v4M7 41v4M12 40v6M17 39v8M22 38v10M27 33v20M32 29v28M37 34v18M42 33v20M47 29v28M52 31v24M57 34v18M62 37v12M67 38v10M72 34v18M77 31v24M82 34v18M87 28v30M92 20v46M97 17v52M102 20v46M107 32v22M112 31v24M117 26v34M122 29v28M127 31v24M132 27v32M137 28v30M142 32v22M147 38v10M152 41v4M157 41v4M162 41v4M167 41v4M172 40v6M177 38v10M182 34v18M187 28v30M192 31v24M197 35v16M202 27v32M207 26v34M212 31v24M217 30v26M222 27v32M227 17v52M232 10v66M237 26v34M242 32v22M247 29v28M252 36v14M257 39v8M262 41v4M267 41v4M272 37v12M277 31v24M282 34v18M287 30v26M292 26v34M297 31v24M302 34v18M307 36v14M312 33v20M317 19v48M322 19v48M327 29v28M332 22v42M337 17v52M342 18v50M347 20v46M352 28v30M357 19v48M362 6v74M367 20v46M372 29v28M377 27v32M382 27v32M387 25v36M392 30v26M397 37v12M402 36v14M407 39v8M412 41v4M417 42v2" stroke="url(#signal)" stroke-width="2.7" stroke-linecap="round"/>
+      </svg>
+     </div>
+     <p class="display" lang="pt-BR">A entrega é dia <del>trinta</del> <ins>treze</ins>.</p>
+     <p class="result"><span class="en">The speaker says <em lang="pt-BR">treze</em> (13), but the transcript says <em lang="pt-BR">trinta</em> (30). I would replay the date and correct that word before approving the transcript.</span><span class="pt">A pessoa diz “treze”, mas a transcrição registra “trinta”. Eu ouviria a data de novo e corrigiria essa palavra antes de aprovar o texto.</span></p>
+    </article>
+    <article>
+     <h3><span class="en">Response ranking</span><span class="pt">Comparação de respostas</span> &nbsp; / &nbsp; RLHF</h3>
+     <div class="example">
+      <p class="quote"><span class="en">The invitation says “Friday at 4 pm.” What time zone should I use?</span><span class="pt">O convite diz “sexta às 16h”. Qual fuso horário devo usar?</span></p>
+      <div class="choice"><b>A</b><p><span class="en">Use São Paulo time.</span><span class="pt">Use o horário de São Paulo.</span></p></div>
+      <div class="choice"><b>B</b><p><span class="en">The invitation leaves that out. Check with the organizer.</span><span class="pt">O convite não informa o fuso. Confirme com a organização.</span></p></div>
+     </div>
+     <p class="display"><span class="en">I would choose B.</span><span class="pt">Eu escolheria B.</span></p>
+     <p class="result"><span class="en">A adds a detail without evidence. B identifies the missing information and gives a practical next step.</span><span class="pt">A inclui uma informação sem evidência. B identifica o que falta e indica como confirmar o horário.</span></p>
+    </article>
+    <article>
+     <h3><span class="en">Localization</span><span class="pt">Localização</span> &nbsp; / &nbsp; EN → PT-BR</h3>
+     <div class="example">
+      <p class="quote" lang="en">“Your order is ready for pickup.”</p>
+      <p class="result" lang="pt-BR"><del>Seu pedido está pronto para coleta.</del></p>
+     </div>
+     <p class="display" lang="pt-BR">Seu pedido já pode ser <ins>retirado</ins>.</p>
+     <p class="result"><span class="en">In a message to a shopper, <em lang="pt-BR">retirar</em> makes it clear the customer can pick up the order. <em lang="pt-BR">Coleta</em> can suggest a courier service.</span><span class="pt">Em uma mensagem ao cliente, “retirar” deixa claro que ele pode buscar o pedido. “Coleta” pode sugerir um serviço de transportadora.</span></p>
+    </article>
+    <article>
+     <h3><span class="en">Image and caption</span><span class="pt">Imagem e legenda</span> &nbsp; / &nbsp; <span class="en">Visual QA</span><span class="pt">Revisão visual</span></h3>
+     <div class="example">
+      <svg viewBox="0 0 280 90" class="sign" role="img" lang="pt-BR" aria-label="Placa da padaria. Segunda a sábado, das 7 às 18 horas.">
+       <rect x="3" y="2" width="274" height="86" rx="8" fill="#f7edd6"/>
+       <rect x="9" y="8" width="262" height="74" rx="5" stroke="#4c6953" fill="none"/>
+       <g fill="#113c33" text-anchor="middle"><text x="140" y="41" font-family="Lora,serif" font-size="26">Padaria</text><text x="140" y="65" font-family="DMSans,sans-serif" font-size="14" letter-spacing="1">SEG A SÁB  ·  7H ÀS 18H</text></g>
+      </svg>
+     </div>
+     <p class="display"><span class="en">Open <del>every day</del> <ins>Mon–Sat</ins>.</span><span class="pt">Abre <del>todos os dias</del> <ins>de segunda a sábado</ins>.</span></p>
+     <p class="result"><span class="en">The sign lists Monday through Saturday. I would keep the posted hours and flag the unsupported claim about Sunday.</span><span class="pt">A placa indica os horários de segunda a sábado. Eu manteria esses horários e sinalizaria a afirmação sem base sobre o domingo.</span></p>
+    </article>
+   </div>
+   <div class="row controls" hidden>
+    <div class="count meta"><b id="case-number">01</b><div class="track"><span class="progress"></span></div>04</div>
+    <div class="steps">
+     <button type="button" id="prev" class="icon-btn" aria-controls="cases"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#left"></use></svg><span class="sr"><span class="en">Previous sample</span><span class="pt">Exemplo anterior</span></span></button>
+     <button type="button" id="next" class="icon-btn" aria-controls="cases"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#arr"></use></svg><span class="sr"><span class="en">Next sample</span><span class="pt">Próximo exemplo</span></span></button>
     </div>
+   </div>
+  </section>
+ </div>
+ <dl class="wrap numbers">
+  <div><dt>PT-BR</dt><dd><span class="en"><strong>Portuguese</strong><span class="sep"> ·</span> Native</span><span class="pt"><strong>Português</strong><span class="sep"> ·</span> Nativo</span></dd></div>
+  <div><dt>EN &amp; ES</dt><dd><span class="en"><strong>English &amp; Spanish</strong><span class="sep"> ·</span> Fluent</span><span class="pt"><strong>Inglês e espanhol</strong><span class="sep"> ·</span> Fluentes</span></dd></div>
+  <div><dt>40/40</dt><dd><strong>OneForma</strong> <span class="en">audio tasks completed</span><span class="pt">tarefas de áudio concluídas</span></dd></div>
+  <div><dt>29/29</dt><dd><strong>FutureBeeAI</strong> <span class="en">transcription test</span><span class="pt">teste de transcrição</span></dd></div>
+ </dl>
+ <section class="wrap block" id="experience">
+  <div class="intro">
+   <div class="label"><span class="en">01 &nbsp; / &nbsp; Experience</span><span class="pt">01 &nbsp; / &nbsp; Experiência</span></div>
+   <h2><span class="en">Language, speech &amp; AI</span><span class="pt">Linguagem, voz e IA</span></h2>
+   <p><span class="en">My background in accounting, sales and customer support taught me to check the details that can change a customer’s decision, from a number in a transcript to a missing condition in an answer.</span><span class="pt">Minha experiência em contabilidade, vendas e atendimento me ensinou a conferir detalhes que mudam uma decisão, como um número na transcrição ou uma condição omitida em uma resposta.</span></p>
+   <p><span class="en">In speech review, I check automated transcripts (ASR) for omissions and listen for unnatural pronunciation and rhythm in synthetic speech (TTS).</span><span class="pt">Na revisão de fala, procuro omissões em transcrições automáticas (ASR) e avalio a pronúncia e o ritmo de vozes sintéticas (TTS).</span></p>
+   <a class="line-link" href="Sandra_Viana_de_Jesus_Resume.pdf" download><span class="en">Download résumé</span><span class="pt">Baixar currículo</span> <svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#doc"></use></svg></a>
+  </div>
+  <ul class="list">
+   <li><h3>Outlier<span class="date"><span class="en">2025 – present</span><span class="pt">2025 – atual</span></span></h3>
+    <p><span class="en">I compare LLM responses for reinforcement learning from human feedback (RLHF). I use rubrics to check facts, safety and instructions, then write a rationale for each ranking. I also review audio, images and web content.</span><span class="pt">Comparo respostas de modelos de linguagem para treinamento com feedback humano (RLHF). Uso rubricas para verificar fatos, segurança e cumprimento das instruções. Justifico cada escolha e também reviso áudio, imagens e conteúdo da web.</span></p></li>
+   <li><h3>FutureBeeAI / Yugo<span class="date"><span class="en">Nov 2026 – present</span><span class="pt">Nov 2026 – atual</span></span></h3>
+    <p><span class="en">I transcribe conversations in Brazilian Portuguese, mark speaker changes and review segments where voices overlap.</span><span class="pt">Transcrevo conversas em português brasileiro, identifico trocas de falante e reviso trechos de falas sobrepostas.</span></p></li>
+   <li><h3>Centific / OneForma<span class="date">2026</span></h3>
+    <p><span class="en">I completed all 40 assigned audio tasks, checking sound quality and the accuracy of Brazilian Portuguese transcripts.</span><span class="pt">Concluí as 40 tarefas de áudio atribuídas a mim, avaliando a qualidade do som e a precisão das transcrições em português brasileiro.</span></p></li>
+   <li><h3>CNTXT AI<span class="date">2026</span></h3>
+    <p><span class="en">I recorded Brazilian Portuguese speech for datasets used to train voice models.</span><span class="pt">Gravei falas em português brasileiro para conjuntos de dados de treinamento de modelos de voz.</span></p></li>
+   <li><h3><span class="en">Independent AI evaluation</span><span class="pt">Avaliação independente de IA</span><span class="date">2024</span></h3>
+    <p><span class="en">I tested ChatGPT, Claude and Gemini with prompts that exposed differences in grammar, tone and localization.</span><span class="pt">Testei ChatGPT, Claude e Gemini com instruções que evidenciavam diferenças de gramática, tom e localização.</span></p></li>
+  </ul>
+ </section>
+ <div class="wrap more">
+  <div><h3><span class="en">Education</span><span class="pt">Formação</span></h3>
+   <p><span class="en">Accounting (Ciências Contábeis) · 1998–2002</span><span class="pt">Ciências Contábeis · 1998–2002</span><br>Faculdade SESI Serviço Social de Santos</p>
+   <p><span class="en">First aid training</span><span class="pt">Primeiros socorros</span> · Hospital de Ensino FOA ABC</p>
+  </div>
+  <div><h3><span class="en">Tools</span><span class="pt">Ferramentas</span></h3>
+   <p>Audacity, ChatGPT, Claude, Gemini, Google Workspace, Microsoft Excel, Notion, Salesforce, Pipedrive, GitHub.</p>
+  </div>
+ </div>
+ <section id="qualifications">
+  <div class="wrap block">
+   <div class="intro">
+    <div class="label"><span class="en">02 &nbsp; / &nbsp; Qualifications</span><span class="pt">02 &nbsp; / &nbsp; Qualificações</span></div>
+    <h2><span class="en">Training &amp; assessments</span><span class="pt">Cursos e avaliações</span></h2>
+    <p><span class="en">My collection includes the Sovrano AI certificate and personal records of my Alignerr, Outlier and OneForma assessments.</span><span class="pt">Reuni o certificado da Sovrano AI e meus registros pessoais de qualificações e avaliações na Alignerr, Outlier e OneForma.</span></p>
+    <a href="Sandra_Viana_Qualifications.pdf" class="btn"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#doc"></use></svg><span class="en">View qualifications</span><span class="pt">Ver qualificações</span> <span class="quiet">PDF</span></a>
+    <p class="note"><span class="en">13 pages · Clickable index · 3.4 MB</span><span class="pt">13 páginas · Índice clicável · 3,4 MB</span></p>
+   </div>
+   <ul class="list">
+    <li><h3>Sovrano AI</h3><p><span class="en">I completed <em>AI Training and Evaluation: The Basics</em> on December 4, 2026.</span><span class="pt">Concluí o curso <em>AI Training and Evaluation: The Basics</em> em 4 de dezembro de 2026.</span> <a href="Sandra_Viana_Sovrano_AI.webp"><span class="en">View certificate</span><span class="pt">Ver certificado</span></a></p></li>
+    <li><h3>Alignerr</h3><p><span class="en">I qualified for Brazilian Portuguese transcription and transcript editing, Portuguese search quality review and Google Workspace AI evaluation in European Portuguese.</span><span class="pt">Obtive qualificação em transcrição e revisão de áudio em português brasileiro, avaliação de buscas em português e avaliação de IA no Google Workspace em português europeu.</span></p></li>
+    <li><h3>Outlier</h3><p><span class="en">My training covers prompt engineering, rubric writing, multilingual review, localization and video dubbing. I assess voice consistency, timing and lip sync.</span><span class="pt">Minha formação inclui engenharia de prompts, criação de rubricas, revisão multilíngue, localização e avaliação de dublagem. Analiso consistência de voz, ritmo e sincronia labial.</span></p></li>
+    <li><h3>OneForma</h3><p><span class="en">I scored 100% on an English-to-Brazilian-Portuguese audio translation assessment. My other training includes transcription and grammar.</span><span class="pt">Obtive 100% na avaliação de tradução de áudio do inglês para o português brasileiro. Também fiz treinamentos em transcrição e gramática.</span></p></li>
+    <li><h3>FutureBeeAI</h3><p><span class="en">I answered all 29 questions correctly on the transcription qualification test.</span><span class="pt">Acertei as 29 questões do teste de qualificação em transcrição.</span></p></li>
+    <li><h3>Appen</h3><p><span class="en">I qualified to write image captions, label metadata and evaluate AI-generated images and videos.</span><span class="pt">Recebi aprovação para descrever imagens, classificar metadados e avaliar imagens e vídeos gerados por IA.</span></p></li>
+    <li><h3>Mercor</h3><p><span class="en">I completed application assessments for Portuguese language and search evaluation roles.</span><span class="pt">Concluí avaliações de seleção para vagas de especialista em português e de avaliação de buscas.</span></p></li>
+   </ul>
+  </div>
+ </section>
+ <section id="projects" class="wrap block">
+  <div class="intro">
+   <div class="label"><span class="en">03 &nbsp; / &nbsp; Projects</span><span class="pt">03 &nbsp; / &nbsp; Projetos</span></div>
+   <h2><span class="en">Selected projects</span><span class="pt">Projetos autorais</span></h2>
+   <p><span class="en">I also build tools for small businesses and create stories and games for children.</span><span class="pt">Também desenvolvo ferramentas para pequenos negócios e crio histórias e jogos para crianças.</span></p>
+  </div>
+  <ul class="list">
+   <li><h3><a class="line-link" href="https://arnaldo-bbq-orcamentos.sandraviannaj151.chatgpt.site/">Arnaldo BBQ <svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#out"></use></svg></a></h3>
+    <p><span class="en">I built an app that turns a menu, a guest count and selected services into a catering quote. I also manage the business’s marketing and social media.</span><span class="pt">Criei um aplicativo que gera orçamentos de buffet a partir do cardápio, do número de convidados e dos serviços escolhidos. Também cuido do marketing e das redes sociais da empresa.</span></p></li>
+   <li><h3><a class="line-link" href="https://gt-adventure-guga-island.berrypark258.chatgpt.site/">GT Adventure <svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#out"></use></svg></a></h3>
+    <p><span class="en">I created this adventure game for my son to play in a web browser.</span><span class="pt">Criei este jogo de aventura para meu filho jogar diretamente no navegador.</span></p></li>
+   <li><h3><a class="line-link" href="https://go.hotmart.com/M108607423H"><span class="en">Children’s stories on Hotmart</span><span class="pt">Histórias infantis na Hotmart</span> <svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#out"></use></svg></a></h3>
+    <p><span class="en">I write and narrate children’s e-books. I use pacing and changes in tone to give each character a distinct voice.</span><span class="pt">Escrevo e narro livros infantis. Uso pausas e mudanças de entonação para dar uma voz própria a cada personagem.</span></p></li>
+  </ul>
+ </section>
+</main>
+<footer id="contact">
+ <div class="wrap">
+  <h2 class="label"><span class="en">Get in touch</span><span class="pt">Entre em contato</span></h2>
+  <div class="row">
+   <a class="email" href="mailto:sandraviannaj151@gmail.com">sandraviannaj151@gmail.com</a>
+   <div class="links">
+    <button class="copy" type="button" hidden><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#copy"></use></svg><span class="en">Copy email</span><span class="pt">Copiar e-mail</span></button>
+    <a class="line-link" href="https://www.linkedin.com/in/sandra-viana-ai-specialist">LinkedIn<svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#out"></use></svg></a>
+   </div>
+  </div>
+  <div class="status" role="status"></div>
+  <div class="row bottom">
+   <span>© 2026 Sandra Viana de Jesus</span>
+   <div class="links">
+    <a href="https://github.com/sandraviannaj151-cyber">GitHub</a>
+    <a href="https://sandra-viana-ai-evaluation-portfolio.sandraviannaj151.chatgpt.site/"><span class="en">Extended portfolio</span><span class="pt">Portfólio completo</span></a>
+    <button type="button" class="print" hidden><span class="en">Print / Save PDF</span><span class="pt">Imprimir / Salvar PDF</span></button>
+   </div>
+  </div>
+ </div>
+</footer>
+<script>
+const select = query => document.querySelector(query);
+const pt = () => document.documentElement.lang === 'pt-BR';
+function localize() {
+  const lang = new URLSearchParams(location.search).get('lang');
+  document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+  document.title = 'Sandra Viana de Jesus | ' + (pt() ? 'Treinamento de IA e qualidade de dados' : 'AI Training & Data Quality');
+  select('#to-pt').setAttribute('aria-current', String(pt()));
+  select('#to-en').setAttribute('aria-current', String(!pt()));
+  select('.status').textContent = '';
+}
+document.querySelectorAll('.switch a').forEach(link => {
+  link.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    history.replaceState(null, '', link.getAttribute('href') + location.hash);
+    localize();
+  });
+});
+localize();
 
-    <!-- JavaScript logic -->
-    <script>
-        function copyEmail() {
-            const email = "sandraviannaj151@gmail.com";
-            
-            // Clipboard copy fallbacks
-            if (navigator.clipboard && window.isSecureContext) {
-                navigator.clipboard.writeText(email);
-            } else {
-                const textarea = document.createElement("textarea");
-                textarea.value = email;
-                textarea.style.position = "fixed";
-                textarea.style.opacity = "0";
-                document.body.appendChild(textarea);
-                textarea.select();
-                try {
-                    document.execCommand('copy');
-                } catch (err) {
-                    console.error('Copy failed', err);
-                }
-                document.body.removeChild(textarea);
-            }
+const examples = [...document.querySelectorAll('#cases article')];
+let active = 0;
+function showExample(index) {
+  active = (index + examples.length) % examples.length;
+  examples.forEach((example, n) => example.setAttribute('aria-hidden', String(n !== active)));
+  select('#case-number').textContent = String(active + 1).padStart(2, '0');
+  select('.progress').style.width = (active + 1) * 100 / examples.length + '%';
+}
+select('#cases').classList.add('stack');
+select('.controls').hidden = false;
+select('#next').addEventListener('click', () => showExample(active + 1));
+select('#prev').addEventListener('click', () => showExample(active - 1));
+select('#samples').addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+    e.preventDefault();
+    showExample(active + (e.key === 'ArrowRight' ? 1 : -1));
+  }
+});
+showExample(0);
 
-            // Show Toast Notification
-            const toast = document.getElementById("toast");
-            toast.classList.remove("opacity-0");
-            toast.classList.add("opacity-100");
-            setTimeout(() => {
-                toast.classList.remove("opacity-100");
-                toast.classList.add("opacity-0");
-            }, 2500);
-        }
-    </script>
+const copy = select('.copy');
+copy.hidden = false;
+copy.addEventListener('click', async () => {
+  const status = select('.status');
+  try {
+    await navigator.clipboard.writeText(select('.email').textContent);
+    status.textContent = pt() ? 'E-mail copiado.' : 'Email copied.';
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(select('.email'));
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    status.textContent = pt() ? 'Endereço selecionado. Use a opção Copiar.' : 'Address selected. Use Copy to save it.';
+  }
+});
+select('.print').hidden = false;
+select('.print').addEventListener('click', () => window.print());
+</script>
 </body>
 </html>
-```
