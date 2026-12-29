@@ -6,8 +6,8 @@ I work with Brazilian Portuguese speech, language models and multimodal AI. This
 
 ## Documents
 
-- [Résumé in English](Sandra_Viana_de_Jesus_Resume.pdf)
-- [Training and qualifications](Sandra_Viana_Qualifications.pdf) with a clickable index, a course certificate and personal records of assessments
+- [Résumé in English](Sandra_Viana_de_Jesus_Resume_ATS_Updated.pdf)
+- [Training and qualifications](Sandra_Viana_Qualifications_Updated.pdf) with a clickable index, a course certificate and personal records of assessments
 - [Sovrano AI course certificate](Sandra_Viana_Sovrano_AI.webp) for *AI Training and Evaluation: The Basics*
 
 ## Contato
